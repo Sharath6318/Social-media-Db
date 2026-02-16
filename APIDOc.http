@@ -1,0 +1,47 @@
+### Api call for create user
+POST http://127.0.0.1:8000/register/
+Content-Type: application/json
+
+{
+    "username" : "django",
+    "email" : "django12@gamil.com",
+    "phone" : 1234567789,
+    "password" : "password@123"
+}
+
+### python - 9f61f646d07d90f5ab0c056303add758eac696df
+### django - e080b77e44c4f912bab5d6d141ed949848812145
+### Api call for create token
+POST http://127.0.0.1:8000/token/
+Content-Type: application/json
+
+{
+    "username" : "python",
+    "password" : "password@123"
+}
+
+### Api call for create Post
+POST http://127.0.0.1:8000/post/
+Content-Type: application/json
+Authorization: Token e080b77e44c4f912bab5d6d141ed949848812145
+
+{
+    "title": "Food Diary",
+    "content": "Tried a new Italian recipe today and it tasted amazing!",
+    "caption": "Food Lover 🍕",
+    "status": "friends_only"
+}
+
+### Api call for list records
+GET http://127.0.0.1:8000/post/
+Accept: application/json
+Authorization: Token e080b77e44c4f912bab5d6d141ed949848812145
+
+### APi call for Get a particular Post
+GET http://127.0.0.1:8000/post/3/
+Content-Type: application/json
+Authorization: Token e080b77e44c4f912bab5d6d141ed949848812145
+
+### APi call for delete post
+DELETE http://127.0.0.1:8000/postdelete/7/
+Authorization: Token 9f61f646d07d90f5ab0c056303add758eac696df
