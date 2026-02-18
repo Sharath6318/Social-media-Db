@@ -23,6 +23,14 @@ class PostSerializer(serializers.ModelSerializer):
 
     comments = serializers.SerializerMethodField(read_only = True)
 
+    likes_count = serializers.SerializerMethodField(read_only = True)
+
+    comments_count = serializers.SerializerMethodField(read_only = True)
+
+    like_owners = serializers.SerializerMethodField(read_only = True)
+
+    comment_owners = serializers.SerializerMethodField(read_only = True)
+
     class Meta:
 
         model = Post
@@ -47,9 +55,26 @@ class PostSerializer(serializers.ModelSerializer):
         serializers_inst = CommentSerailzer(comment_obj, many = True)
 
         return serializers_inst.data
+    
+    def get_likes_count(self, object):
 
+        return Like.objects.filter(post_object = object).count()
+    
+    def get_comments_count(self, object):
+
+        return Comment.objects.filter(post_object = object).count()
+    
+    def get_like_owners(self, object):
+
+        return Like.objects.filter(post_object = object).values_list("user_object__username", flat=True)
+    
+    def get_comment_owners(self, object):
+
+        return Comment.objects.filter(post_object = object).values_list("user_object__username", flat=True)
 
 class LikeSerializer(serializers.ModelSerializer):
+
+    user_object = serializers.StringRelatedField(read_only = True)
 
     class Meta:
 
@@ -59,8 +84,12 @@ class LikeSerializer(serializers.ModelSerializer):
 
         read_only_fields = ['id', 'user_object', 'post_object', 'created_at']
 
+   
+
 
 class CommentSerailzer(serializers.ModelSerializer):
+
+    user_object = serializers.StringRelatedField(read_only = True)
 
     class Meta:
 

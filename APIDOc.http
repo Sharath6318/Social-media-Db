@@ -3,20 +3,21 @@ POST http://127.0.0.1:8000/register/
 Content-Type: application/json
 
 {
-    "username" : "django",
-    "email" : "django12@gamil.com",
-    "phone" : 1234567789,
+    "username" : "javascript",
+    "email" : "javascript12@gamil.com",
+    "phone" : 1234566789,
     "password" : "password@123"
 }
 
 ### python - 9f61f646d07d90f5ab0c056303add758eac696df
 ### django - e080b77e44c4f912bab5d6d141ed949848812145
+### javascript - b4181476a987cc1522aa67fea58a4390cde47d90
 ### Api call for create token
 POST http://127.0.0.1:8000/token/
 Content-Type: application/json
 
 {
-    "username" : "python",
+    "username" : "javascript",
     "password" : "password@123"
 }
 
@@ -32,10 +33,10 @@ Authorization: Token e080b77e44c4f912bab5d6d141ed949848812145
     "status": "friends_only"
 }
 
-### Api call for list records.................
+### Api call for list Posts.................
 GET http://127.0.0.1:8000/post/
 Accept: application/json
-Authorization: Token e080b77e44c4f912bab5d6d141ed949848812145
+Authorization: Token b4181476a987cc1522aa67fea58a4390cde47d90
 
 ### APi call for Get a particular Post
 GET http://127.0.0.1:8000/post/1/
@@ -46,10 +47,10 @@ Authorization: Token e080b77e44c4f912bab5d6d141ed949848812145
 DELETE http://127.0.0.1:8000/post/7/remove/
 Authorization: Token 9f61f646d07d90f5ab0c056303add758eac696df
 
-### APi call for create Like
-POST http://127.0.0.1:8000/post/2/add-like/
+### APi call for add Like
+POST http://127.0.0.1:8000/post/1/add-like/
 Content-Type: application/json
-Authorization: Token e080b77e44c4f912bab5d6d141ed949848812145
+Authorization: Token b4181476a987cc1522aa67fea58a4390cde47d90
 
 ### Api call for add Comment..
 POST http://127.0.0.1:8000/post/1/add-comment/
