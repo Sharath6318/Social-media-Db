@@ -17,7 +17,7 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path
 
-from myapp.views import RegisterView, PostCreateListView, PostRetriveView, PostDestrolyView
+from myapp.views import RegisterView, PostCreateListView, PostRetriveView, PostDestrolyView, LikeCreateView, CommentCreateView
 
 from rest_framework.authtoken.views import ObtainAuthToken
 
@@ -28,5 +28,7 @@ urlpatterns = [
     path('token/', ObtainAuthToken.as_view()),
     path('post/', PostCreateListView.as_view()),
     path('post/<int:pk>/', PostRetriveView.as_view()),
-    path('postdelete/<int:pk>/', PostDestrolyView.as_view())
+    path('post/<int:pk>/remove/', PostDestrolyView.as_view()),
+    path('post/<int:pk>/add-like/', LikeCreateView.as_view()),
+    path('post/<int:pk>/add-comment/', CommentCreateView.as_view()),
 ]

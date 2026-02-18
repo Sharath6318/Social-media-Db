@@ -32,16 +32,30 @@ Authorization: Token e080b77e44c4f912bab5d6d141ed949848812145
     "status": "friends_only"
 }
 
-### Api call for list records
+### Api call for list records.................
 GET http://127.0.0.1:8000/post/
 Accept: application/json
 Authorization: Token e080b77e44c4f912bab5d6d141ed949848812145
 
 ### APi call for Get a particular Post
-GET http://127.0.0.1:8000/post/3/
+GET http://127.0.0.1:8000/post/1/
 Content-Type: application/json
 Authorization: Token e080b77e44c4f912bab5d6d141ed949848812145
 
 ### APi call for delete post
-DELETE http://127.0.0.1:8000/postdelete/7/
+DELETE http://127.0.0.1:8000/post/7/remove/
 Authorization: Token 9f61f646d07d90f5ab0c056303add758eac696df
+
+### APi call for create Like
+POST http://127.0.0.1:8000/post/2/add-like/
+Content-Type: application/json
+Authorization: Token e080b77e44c4f912bab5d6d141ed949848812145
+
+### Api call for add Comment..
+POST http://127.0.0.1:8000/post/1/add-comment/
+Content-Type: application/json
+Authorization: Token e080b77e44c4f912bab5d6d141ed949848812145
+
+{
+    "message" : "go a small walk for friends"
+}

@@ -4,8 +4,9 @@ from rest_framework.generics import CreateAPIView, ListAPIView, RetrieveAPIView,
 from rest_framework import authentication, permissions
 
 
-from myapp.serializers import Userserializer, PostSerializer
+from myapp.serializers import Userserializer, PostSerializer, LikeSerializer, CommentSerailzer
 from myapp.models import Post
+from myapp.permissions import IsOwner
 
 class RegisterView(CreateAPIView):
 
@@ -41,10 +42,54 @@ class PostRetriveView(RetrieveAPIView):
 class PostDestrolyView(DestroyAPIView):
 
     authentication_classes = [authentication.TokenAuthentication]
+
+    permission_classes = [IsOwner]
+
+    queryset = Post.objects.all()
+
+class LikeCreateView(CreateAPIView):
+
+    serializer_class = LikeSerializer
+
+    authentication_classes = [authentication.TokenAuthentication]
+
     permission_classes = [permissions.IsAuthenticated]
 
-    def get_queryset(self):
-        return Post.objects.filter(user_object = self.request.user)
+    def perform_create(self, serializer):
+        
+        id = self.kwargs.get('pk')
+
+        post_instance = Post.objects.get(id = id)
+
+        serializer.save(post_object = post_instance, user_object = self.request.user)
+
+
+class CommentCreateView(CreateAPIView):
+
+    serializer_class = CommentSerailzer
+
+    authentication_classes = [authentication.TokenAuthentication]
+
+    permission_classes = [permissions.IsAuthenticated]
+
+
+    def perform_create(self, serializer):
+        
+        id = self.kwargs.get('pk')
+
+        post_inst = Post.objects.get(id = id)
+
+        serializer.save(post_object = post_inst, user_object = self.request.user)
+    
+
+
+
+
+
+
+    
+
+
 
 
 
